@@ -16,13 +16,38 @@ const INGREDIENT_CONFIG = [
     key: 'argan',
     image: '/images/benefits/ingredient-argan-oil.webp',
     readHref: '/benefits/argan-oil-benefits',
+    productSlug: 'organic-argan-oil-cosmetic',
   },
-  { key: 'pricklyPear', image: '/images/benefits/ingredient-prickly-pear.webp' },
-  { key: 'blackSoap', image: '/images/benefits/ingredient-black-soap.webp' },
-  { key: 'rhassoul', image: '/images/ghassoul-clay.webp' },
-  { key: 'roseWater', image: '/images/bestsellers/rose-water.webp' },
-  { key: 'nila', image: '/images/benefits/ingredient-nila-powder.webp' },
-  { key: 'akerFassi', image: '/images/catalog-slider/25-aker-fassi.webp' },
+  {
+    key: 'pricklyPear',
+    image: '/images/benefits/ingredient-prickly-pear.webp',
+    productSlug: 'organic-prickly-pear-seed-oil',
+  },
+  {
+    key: 'blackSoap',
+    image: '/images/benefits/ingredient-black-soap.webp',
+    productSlug: 'moroccan-black-soap-eucalyptus',
+  },
+  {
+    key: 'rhassoul',
+    image: '/images/ghassoul-clay.webp',
+    productSlug: 'ghassoul-clay-powder',
+  },
+  {
+    key: 'roseWater',
+    image: '/images/bestsellers/rose-water.webp',
+    productSlug: 'pure-moroccan-rose-water',
+  },
+  {
+    key: 'nila',
+    image: '/images/benefits/ingredient-nila-powder.webp',
+    productSlug: 'blue-nila-powder',
+  },
+  {
+    key: 'akerFassi',
+    image: '/images/catalog-slider/25-aker-fassi.webp',
+    productSlug: 'pure-aker-fassi-powder',
+  },
 ] as const;
 
 const MATCHER_ROW_KEYS = [
@@ -165,49 +190,75 @@ export default async function BenefitsHubPage({ locale }: BenefitsHubPageProps) 
           return (
             <section
               key={item.key}
-              className="group flex h-full min-h-0 flex-col rounded-[2rem] overflow-hidden border border-sand/80 bg-white shadow-sm hover:shadow-lg transition-shadow duration-300"
+              className="group flex h-full min-h-0 flex-col rounded-[2rem] overflow-hidden border border-sand/80 bg-white shadow-sm hover:shadow-xl hover:border-ocean/30 transition-all duration-300"
             >
-              <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-[#E8ECF4]">
+              {/* Product Image Link */}
+              <Link
+                href={`/products/${item.productSlug}`}
+                className="relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-[#E8ECF4] block"
+              >
                 <Image
                   src={item.image}
                   alt={t(`${prefix}.imageAlt`)}
                   fill
                   sizes="(max-width: 768px) 100vw, 33vw"
-                  className="object-cover object-center group-hover:scale-[1.03] transition-transform duration-700"
+                  className="object-cover object-center group-hover:scale-105 transition-transform duration-700"
                 />
                 <div className="absolute inset-x-0 bottom-0 h-2/5 max-h-36 bg-gradient-to-t from-deep-navy/90 via-deep-navy/35 to-transparent pointer-events-none" />
                 <div className="absolute bottom-4 left-4 right-4">
-                  <h3 className="text-lg sm:text-xl font-serif font-bold text-white drop-shadow-md leading-snug">
+                  <h3 className="text-lg sm:text-xl font-serif font-bold text-white drop-shadow-md leading-snug group-hover:text-[#2EC4B6] transition-colors">
                     {t(`${prefix}.title`)}
                   </h3>
                 </div>
-              </div>
+              </Link>
+
+              {/* Product Description & Links */}
               <div className="flex flex-col flex-grow p-5 md:p-6">
-                <p className="mb-3 text-sm leading-relaxed flex-grow">{t(`${prefix}.body`)}</p>
-                <p className="mb-4 text-sm">
-                  <strong>{t('bestForLabel')}</strong> {t(`${prefix}.bestFor`)}
+                <p className="mb-3 text-sm leading-relaxed flex-grow text-gray-600">{t(`${prefix}.body`)}</p>
+                <p className="mb-4 text-sm text-gray-700">
+                  <strong className="text-deep-navy">{t('bestForLabel')}</strong> {t(`${prefix}.bestFor`)}
                 </p>
-                <div className="flex flex-col gap-2 text-sm font-semibold mt-auto pt-4 border-t border-sand/50">
-                  {readHref ? (
+
+                <div className="flex flex-col gap-2.5 text-sm font-semibold mt-auto pt-4 border-t border-sand/60">
+                  {/* Research Article Link (if exists) */}
+                  {readHref && (
                     locale === 'en' ? (
                       <Link
                         href={readHref}
-                        className="text-ocean hover:text-sunrise underline-offset-2 hover:underline"
+                        className="text-ocean hover:text-sunrise underline-offset-2 hover:underline text-xs sm:text-sm"
                       >
                         {t(`${prefix}.readLink`)}
                       </Link>
                     ) : (
                       <a
                         href={enOnlyAbsoluteHref(readHref)}
-                        className="text-ocean hover:text-sunrise underline-offset-2 hover:underline"
+                        className="text-ocean hover:text-sunrise underline-offset-2 hover:underline text-xs sm:text-sm"
                       >
                         {t(`${prefix}.readLink`)}
                       </a>
                     )
-                  ) : (
-                    <span className="text-muted font-normal">{t('guideComingSoon')}</span>
                   )}
-                  <Link href="/quote" className="text-ocean hover:text-sunrise underline-offset-2 hover:underline">
+
+                  {/* Direct Product Detail Page CTA Link */}
+                  <Link
+                    href={`/products/${item.productSlug}`}
+                    className="inline-flex items-center justify-between py-2 px-3.5 rounded-xl bg-emerald-50/70 hover:bg-[#2EC4B6] text-[#0f766e] hover:text-white transition-all text-xs sm:text-sm font-bold border border-emerald-100"
+                  >
+                    <span>
+                      {locale === 'ar'
+                        ? 'عرض تفاصيل ومواصفات المنتج'
+                        : locale === 'fr'
+                        ? 'Fiche produit & spécifications en gros'
+                        : 'View Details & Full Specs'}
+                    </span>
+                    <span aria-hidden="true" className={locale === 'ar' ? 'rotate-180' : ''}>→</span>
+                  </Link>
+
+                  {/* Wholesale Direct Order Link */}
+                  <Link
+                    href={`/products/${item.productSlug}`}
+                    className="text-ocean hover:text-sunrise underline-offset-2 hover:underline text-xs sm:text-sm"
+                  >
                     {t(`${prefix}.shopLink`)}
                   </Link>
                 </div>
