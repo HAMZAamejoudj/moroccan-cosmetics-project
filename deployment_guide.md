@@ -2,7 +2,7 @@
 
 Félicitations ! Votre site est maintenant configuré pour un export statique complet. Cela signifie qu'il peut être hébergé sur n'importe quel serveur standard (comme le dossier `public_html` de cPanel) sans avoir besoin d'un serveur Node.js actif.
 
-## Étapes pour le déploiement
+### Étapes pour le déploiement
 
 ### 1. Générer les fichiers (Déjà fait)
 Le dossier `out/` a été généré avec succès à la racine de votre projet. Ce dossier contient tous les fichiers HTML, CSS, JS et images nécessaires.
