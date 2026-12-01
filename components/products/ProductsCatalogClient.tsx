@@ -4,7 +4,7 @@ import React, { useState, useMemo } from 'react';
 import Image from 'next/image';
 import { ArrowRight, SlidersHorizontal, Search, X, ShieldCheck, Globe, CheckCircle2 } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
-import { ProductItem, productsList, ProductCategory } from '@/lib/productsData';
+import { productsList } from '@/lib/productsData';
 
 interface ProductsCatalogClientProps {
   locale: 'en' | 'fr' | 'ar';
@@ -72,7 +72,7 @@ export default function ProductsCatalogClient({ locale }: ProductsCatalogClientP
   }, [selectedCategory, searchQuery, locale]);
 
   return (
-    <div className={`min-h-screen bg-[#fafbfc] pt-28 sm:pt-32 lg:pt-36 pb-16 relative overflow-hidden ${isAr ? 'rtl' : 'ltr'}`}>
+    <div className={`min-h-screen bg-[#fafbfc] pt-28 sm:pt-32 lg:pt-36 pb-16 relative overflow-x-clip ${isAr ? 'rtl' : 'ltr'}`}>
       {/* Decorative luxury ambient background glow */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-96 bg-gradient-to-b from-[#2EC4B6]/10 via-[#FF9F68]/5 to-transparent pointer-events-none blur-3xl -z-10" />
 
@@ -243,20 +243,18 @@ export default function ProductsCatalogClient({ locale }: ProductsCatalogClientP
 
                       {/* Card Content */}
                       <div className="p-5 flex flex-col flex-grow">
-                        <div className="flex items-center justify-between text-xs text-gray-400 mb-1.5">
-                          <span className="italic font-medium">{product.botanicalName}</span>
-                          <span className="bg-emerald-50 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-sm">
-                            {ui.moq}: {product.moq.split('/')[0]}
-                          </span>
-                        </div>
+                        <span className="self-start whitespace-nowrap bg-emerald-50 text-emerald-800 text-[11px] font-bold px-2.5 py-1 rounded-md mb-2">
+                          {ui.moq}: {product.moq.split('/')[0].trim()}
+                        </span>
+                        <p className="text-xs text-gray-400 italic font-medium mb-1.5">{product.botanicalName}</p>
 
                         <Link href={`/products/${product.slug}`}>
-                          <h2 className="font-bold text-[#040B1A] text-base sm:text-lg mb-2 leading-snug hover:text-[#2EC4B6] transition-colors line-clamp-2">
+                          <h2 className="font-bold text-[#040B1A] text-base sm:text-lg mb-2 leading-snug hover:text-[#2EC4B6] transition-colors">
                             {content.name}
                           </h2>
                         </Link>
 
-                        <p className="text-xs sm:text-sm text-gray-500 leading-relaxed line-clamp-3 mb-5 flex-grow">
+                        <p className="text-sm text-gray-700 leading-relaxed mb-5 flex-grow">
                           {content.shortDesc}
                         </p>
 

@@ -16,40 +16,30 @@ export const metadata: Metadata = {
   },
 };
 
-/** Fallback landing when a request hits `/` before server 301 to `/en/`. */
+const REDIRECT_SCRIPT = `(function(){try{var l=(navigator.language||'').toLowerCase();var t=l.indexOf('fr')===0?'/fr/':l.indexOf('ar')===0?'/ar/':'/en/';window.location.replace(t);}catch(e){window.location.replace('/en/');}})();`;
+
+/**
+ * `/` is normally 301-redirected to `/en/` by the server (vercel.json / .htaccess).
+ * If a request still reaches this page (local dev, misconfigured host), send the
+ * visitor straight to their language homepage instead of showing an interim screen.
+ */
 export default function RootPage() {
   return (
-    <main
-      style={{
-        maxWidth: '42rem',
-        margin: '4rem auto',
-        padding: '0 1.25rem',
-        fontFamily: 'system-ui, sans-serif',
-        lineHeight: 1.6,
-        color: '#040B1A',
-      }}
-    >
-      <h1 style={{ fontSize: '1.75rem', marginBottom: '1rem' }}>
-        Moroccan Cosmetics Manufacturer
-      </h1>
-      <p style={{ marginBottom: '1.5rem' }}>
-        Authentic Moroccan beauty ingredients in bulk and private label — argan oil, hammam products,
-        and more. Choose your language:
-      </p>
-      <nav aria-label="Language selection" style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem' }}>
-        <Link href="/en/" style={{ fontWeight: 600 }}>
-          English — Wholesale &amp; private label
-        </Link>
-        <Link href="/fr/" style={{ fontWeight: 600 }}>
-          Français — grossiste et marque blanche
-        </Link>
-        <Link href="/ar/" style={{ fontWeight: 600 }}>
-          العربية — الجملة والعلامة الخاصة
-        </Link>
-      </nav>
-      <p style={{ marginTop: '2rem', fontSize: '0.875rem', color: '#3B4758' }}>
-        <a href="/en/">Continue to the English homepage</a>
-      </p>
-    </main>
+    <>
+      <script dangerouslySetInnerHTML={{ __html: REDIRECT_SCRIPT }} />
+      <noscript>
+        <meta httpEquiv="refresh" content="0;url=/en/" />
+      </noscript>
+      <main style={{ minHeight: '100vh', background: '#ffffff' }} aria-busy="true">
+        <h1 style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)' }}>
+          Moroccan Cosmetics Manufacturer
+        </h1>
+        <noscript>
+          <p style={{ textAlign: 'center', paddingTop: '4rem', fontFamily: 'system-ui, sans-serif' }}>
+            <Link href="/en/">Moroccan Cosmetics</Link>
+          </p>
+        </noscript>
+      </main>
+    </>
   );
 }
