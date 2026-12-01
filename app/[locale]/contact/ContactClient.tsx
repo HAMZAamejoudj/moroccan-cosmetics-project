@@ -83,8 +83,7 @@ export default function ContactClient() {
       info: t('cards.email.info'), 
       link: `mailto:${siteConfig.exportEmail}`,
       icon: Mail,
-      color: "bg-sunrise/10 text-sunrise",
-      sub: t('cards.email.sub')
+      color: "bg-sunrise/10 text-sunrise"
     },
     { 
       title: t('cards.location.title'), 
@@ -139,7 +138,7 @@ export default function ContactClient() {
               </div>
               <h3 className="text-2xl font-serif font-bold text-deep-navy mb-2">{card.title}</h3>
               <p className="text-muted font-medium mb-1">{card.info}</p>
-              <p className="text-sm text-muted/60">{card.sub}</p>
+              {'sub' in card && card.sub && <p className="text-sm text-muted/60">{card.sub}</p>}
             </a>
           ))}
         </div>
