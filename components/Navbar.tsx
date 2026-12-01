@@ -74,16 +74,16 @@ const Navbar = () => {
   return (
     <nav className={`fixed w-full z-50 top-0 transition-all duration-300 ${scrolled ? 'bg-white shadow-md' : 'bg-white/90 backdrop-blur-md'}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 md:h-18" dir="ltr">
+        <div className="flex items-center justify-between h-18 md:h-20" dir="ltr">
           {/* Logo */}
-          <div className="flex-shrink-0 flex items-center">
+          <div className="flex-shrink-0 flex items-center -ml-2 lg:-ml-6 2xl:-ml-16">
             <Link href="/" className="flex items-center" aria-label="Moroccan Cosmetics - home">
               <Image 
                 src="/logo.webp" 
                 alt="Moroccan Cosmetics - home" 
                 width={220} 
                 height={80} 
-                className="h-11 md:h-14 w-auto rounded-sm"
+                className="h-14 md:h-[68px] w-auto rounded-sm"
                 priority
               />
             </Link>
