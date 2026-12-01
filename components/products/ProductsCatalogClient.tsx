@@ -76,7 +76,7 @@ export default function ProductsCatalogClient({ locale }: ProductsCatalogClientP
       {/* Decorative luxury ambient background glow */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-96 bg-gradient-to-b from-[#2EC4B6]/10 via-[#FF9F68]/5 to-transparent pointer-events-none blur-3xl -z-10" />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 relative">
         
         {/* Header Hero Section */}
         <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
@@ -219,7 +219,7 @@ export default function ProductsCatalogClient({ locale }: ProductsCatalogClientP
                 </button>
               </div>
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 2xl:grid-cols-3 gap-8">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 xl:gap-10">
                 {filteredProducts.map((product) => {
                   const content = product[locale];
                   return (
@@ -236,8 +236,8 @@ export default function ProductsCatalogClient({ locale }: ProductsCatalogClientP
                           src={product.image}
                           alt={content.name}
                           fill
-                          sizes="(max-width: 640px) 100vw, (max-width: 1536px) 45vw, 30vw"
-                          className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                          sizes="(max-width: 640px) 100vw, 45vw"
+                          className="object-contain object-center group-hover:scale-105 transition-transform duration-500"
                         />
                       </Link>
 
