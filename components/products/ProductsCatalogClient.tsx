@@ -219,7 +219,7 @@ export default function ProductsCatalogClient({ locale }: ProductsCatalogClientP
                 </button>
               </div>
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 2xl:grid-cols-3 gap-8">
                 {filteredProducts.map((product) => {
                   const content = product[locale];
                   return (
@@ -230,26 +230,26 @@ export default function ProductsCatalogClient({ locale }: ProductsCatalogClientP
                       {/* Card Image */}
                       <Link
                         href={`/products/${product.slug}`}
-                        className="relative aspect-[4/3] w-full bg-[#f8fafc] overflow-hidden block"
+                        className="relative aspect-square w-full bg-[#f8fafc] overflow-hidden block"
                       >
                         <Image
                           src={product.image}
                           alt={content.name}
                           fill
-                          sizes="(max-width: 640px) 100vw, (max-width: 1280px) 40vw, 28vw"
+                          sizes="(max-width: 640px) 100vw, (max-width: 1536px) 45vw, 30vw"
                           className="object-cover object-center group-hover:scale-105 transition-transform duration-500"
                         />
                       </Link>
 
                       {/* Card Content */}
-                      <div className="p-5 flex flex-col flex-grow">
+                      <div className="p-6 flex flex-col flex-grow">
                         <span className="self-start whitespace-nowrap bg-emerald-50 text-emerald-800 text-[11px] font-bold px-2.5 py-1 rounded-md mb-2">
                           {ui.moq}: {product.moq.split('/')[0].trim()}
                         </span>
                         <p className="text-xs text-gray-400 italic font-medium mb-1.5">{product.botanicalName}</p>
 
                         <Link href={`/products/${product.slug}`}>
-                          <h2 className="font-bold text-[#040B1A] text-base sm:text-lg mb-2 leading-snug hover:text-[#2EC4B6] transition-colors">
+                          <h2 className="font-bold text-[#040B1A] text-lg sm:text-xl mb-2 leading-snug hover:text-[#2EC4B6] transition-colors">
                             {content.name}
                           </h2>
                         </Link>
