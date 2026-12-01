@@ -12,7 +12,8 @@ import { pricklyPearProduct } from './items/pricklyPear';
 import { blackSoapProduct } from './items/blackSoap';
 import { ghassoulProduct } from './items/ghassoul';
 import { sidrProduct } from './items/sidr';
-import { almondJojobaProduct } from './items/almondJojoba';
+import { sweetAlmondProduct } from './items/sweetAlmond';
+import { jojobaProduct } from './items/jojoba';
 import { blackSeedCastorProduct } from './items/blackSeedCastor';
 import { akerFassiPotProduct } from './items/akerFassiPot';
 import { kessaGloveProduct } from './items/kessaGlove';
@@ -36,7 +37,8 @@ export const productsList: ProductItem[] = [
   blackSoapProduct,
   ghassoulProduct,
   sidrProduct,
-  almondJojobaProduct,
+  sweetAlmondProduct,
+  jojobaProduct,
   blackSeedCastorProduct,
   akerFassiPotProduct,
   kessaGloveProduct,
