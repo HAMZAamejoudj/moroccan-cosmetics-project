@@ -91,12 +91,12 @@ const Navbar = () => {
 
           {/* Centered Links */}
           <div className="hidden md:flex flex-grow justify-center">
-            <div className="flex items-baseline space-x-6 lg:space-x-8">
+            <div className="flex items-baseline gap-1 lg:gap-2">
               {navLinks.map((link) =>
                 renderNavLink(
                   link.href,
                   link.name,
-                  'px-2 py-2 rounded-md text-sm font-medium text-deep-navy transition-colors hover:text-sunrise'
+                  'px-2 py-2 rounded-md text-sm lg:text-[15px] font-semibold uppercase tracking-wide text-deep-navy transition-colors hover:text-sunrise whitespace-nowrap'
                 )
               )}
             </div>
