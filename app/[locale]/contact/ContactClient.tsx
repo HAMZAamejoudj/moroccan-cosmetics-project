@@ -20,6 +20,18 @@ export default function ContactClient() {
   const t = useTranslations('Contact');
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState('');
+  const [selectedProducts, setSelectedProducts] = useState<string[]>([]);
+
+  const inquiryKeys = ['wholesale', 'privateLabel', 'samples', 'distribution', 'other'] as const;
+  const quantityKeys = ['samples', 'small', 'medium', 'large', 'unsure'] as const;
+  const contactKeys = ['email', 'whatsapp', 'phone'] as const;
+  const productKeys = ['argan', 'oils', 'clays', 'hammam', 'hydrosols', 'haircare', 'gourmet', 'packaging'] as const;
+
+  function toggleProduct(key: string) {
+    setSelectedProducts((prev) =>
+      prev.includes(key) ? prev.filter((k) => k !== key) : [...prev, key]
+    );
+  }
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -46,10 +58,18 @@ export default function ContactClient() {
         body: JSON.stringify({
           access_key: accessKey,
           from_name: siteConfig.brandName,
+          subject: `New inquiry: ${formData.get('inquiryType') || 'General'} — ${formData.get('company') || formData.get('name')}`,
           name: formData.get('name'),
           email: formData.get('email'),
-          subject: formData.get('subject') || 'New Contact Inquiry',
+          company: formData.get('company') || '',
+          country: formData.get('country') || '',
           phone: formData.get('phone') || '',
+          preferred_contact: formData.get('contactMethod') || '',
+          inquiry_type: formData.get('inquiryType') || '',
+          estimated_quantity: formData.get('quantity') || '',
+          products_of_interest: selectedProducts
+            .map((k) => t(`form.options.products.${k}` as 'form.options.products.argan'))
+            .join(', '),
           message: formData.get('message'),
           botcheck: Boolean(formData.get('botcheck')),
         }),
@@ -58,6 +78,7 @@ export default function ContactClient() {
       const data = await response.json();
       if (response.ok && data.success) {
         form.reset();
+        setSelectedProducts([]);
         setStatus('success');
       } else {
         setStatus('error');
@@ -147,10 +168,10 @@ export default function ContactClient() {
       {/* Main Contact Section */}
       <section className="py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 xl:gap-16 items-start">
             
             {/* Left: Content */}
-            <div className="space-y-16">
+            <div className="space-y-16 lg:col-span-5">
               <div className="space-y-8">
                 <h2 className="text-4xl font-serif font-bold text-deep-navy">{t('help.title')}</h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
@@ -181,7 +202,7 @@ export default function ContactClient() {
             </div>
 
             {/* Right: Form */}
-            <div className="bg-white p-12 rounded-[4rem] border border-sand shadow-2xl relative">
+            <div className="bg-white p-6 sm:p-10 lg:p-14 rounded-[2.5rem] sm:rounded-[3.5rem] border border-sand shadow-2xl relative lg:col-span-7">
               <div className="absolute top-0 right-0 p-8 opacity-5">
                 <Send className="w-32 h-32" />
               </div>
@@ -217,58 +238,152 @@ export default function ContactClient() {
                       autoComplete="off"
                     />
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                       <div className="space-y-2">
-                        <label className="text-sm font-bold uppercase tracking-widest text-deep-navy ml-4">{t('form.labels.name')}</label>
-                        <input 
+                        <label htmlFor="cf-name" className="text-xs font-bold uppercase tracking-widest text-deep-navy ml-2">{t('form.labels.name')} *</label>
+                        <input
+                          id="cf-name"
                           type="text"
                           name="name"
                           required
-                          placeholder={t('form.placeholders.name')} 
-                          className="w-full px-8 py-5 bg-sand/10 border-none rounded-full text-deep-navy placeholder:text-muted/50 focus:ring-2 focus:ring-sunrise outline-none transition-all"
+                          placeholder={t('form.placeholders.name')}
+                          className="w-full px-6 py-4 bg-sand/10 border border-sand/60 rounded-2xl text-deep-navy placeholder:text-muted/50 focus:ring-2 focus:ring-sunrise focus:border-transparent outline-none transition-all"
                         />
                       </div>
                       <div className="space-y-2">
-                        <label className="text-sm font-bold uppercase tracking-widest text-deep-navy ml-4">{t('form.labels.email')}</label>
-                        <input 
+                        <label htmlFor="cf-email" className="text-xs font-bold uppercase tracking-widest text-deep-navy ml-2">{t('form.labels.email')} *</label>
+                        <input
+                          id="cf-email"
                           type="email"
                           name="email"
                           required
-                          placeholder={t('form.placeholders.email')} 
-                          className="w-full px-8 py-5 bg-sand/10 border-none rounded-full text-deep-navy placeholder:text-muted/50 focus:ring-2 focus:ring-sunrise outline-none transition-all"
+                          placeholder={t('form.placeholders.email')}
+                          className="w-full px-6 py-4 bg-sand/10 border border-sand/60 rounded-2xl text-deep-navy placeholder:text-muted/50 focus:ring-2 focus:ring-sunrise focus:border-transparent outline-none transition-all"
                         />
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                       <div className="space-y-2">
-                        <label className="text-sm font-bold uppercase tracking-widest text-deep-navy ml-4">{t('form.labels.subject')}</label>
-                        <input 
+                        <label htmlFor="cf-company" className="text-xs font-bold uppercase tracking-widest text-deep-navy ml-2">{t('form.labels.company')}</label>
+                        <input
+                          id="cf-company"
                           type="text"
-                          name="subject"
-                          placeholder={t('form.placeholders.subject')} 
-                          className="w-full px-8 py-5 bg-sand/10 border-none rounded-full text-deep-navy placeholder:text-muted/50 focus:ring-2 focus:ring-sunrise outline-none transition-all"
+                          name="company"
+                          placeholder={t('form.placeholders.company')}
+                          className="w-full px-6 py-4 bg-sand/10 border border-sand/60 rounded-2xl text-deep-navy placeholder:text-muted/50 focus:ring-2 focus:ring-sunrise focus:border-transparent outline-none transition-all"
                         />
                       </div>
                       <div className="space-y-2">
-                        <label className="text-sm font-bold uppercase tracking-widest text-deep-navy ml-4">{t('form.labels.phone')}</label>
-                        <input 
+                        <label htmlFor="cf-country" className="text-xs font-bold uppercase tracking-widest text-deep-navy ml-2">{t('form.labels.country')}</label>
+                        <input
+                          id="cf-country"
+                          type="text"
+                          name="country"
+                          placeholder={t('form.placeholders.country')}
+                          className="w-full px-6 py-4 bg-sand/10 border border-sand/60 rounded-2xl text-deep-navy placeholder:text-muted/50 focus:ring-2 focus:ring-sunrise focus:border-transparent outline-none transition-all"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                      <div className="space-y-2">
+                        <label htmlFor="cf-phone" className="text-xs font-bold uppercase tracking-widest text-deep-navy ml-2">{t('form.labels.phone')}</label>
+                        <input
+                          id="cf-phone"
                           type="tel"
                           name="phone"
-                          placeholder={t('form.placeholders.phone')} 
-                          className="w-full px-8 py-5 bg-sand/10 border-none rounded-full text-deep-navy placeholder:text-muted/50 focus:ring-2 focus:ring-sunrise outline-none transition-all"
+                          placeholder={t('form.placeholders.phone')}
+                          className="w-full px-6 py-4 bg-sand/10 border border-sand/60 rounded-2xl text-deep-navy placeholder:text-muted/50 focus:ring-2 focus:ring-sunrise focus:border-transparent outline-none transition-all"
                         />
+                      </div>
+                      <div className="space-y-2">
+                        <label htmlFor="cf-contactMethod" className="text-xs font-bold uppercase tracking-widest text-deep-navy ml-2">{t('form.labels.contactMethod')}</label>
+                        <select
+                          id="cf-contactMethod"
+                          name="contactMethod"
+                          defaultValue=""
+                          className="w-full px-6 py-4 bg-sand/10 border border-sand/60 rounded-2xl text-deep-navy placeholder:text-muted/50 focus:ring-2 focus:ring-sunrise focus:border-transparent outline-none transition-all appearance-none cursor-pointer"
+                        >
+                          <option value="" disabled>{t('form.placeholders.select')}</option>
+                          {contactKeys.map((k) => (
+                            <option key={k} value={t(`form.options.contact.${k}` as 'form.options.contact.email')}>
+                              {t(`form.options.contact.${k}` as 'form.options.contact.email')}
+                            </option>
+                          ))}
+                        </select>
                       </div>
                     </div>
 
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                      <div className="space-y-2">
+                        <label htmlFor="cf-inquiryType" className="text-xs font-bold uppercase tracking-widest text-deep-navy ml-2">{t('form.labels.inquiryType')} *</label>
+                        <select
+                          id="cf-inquiryType"
+                          name="inquiryType"
+                          defaultValue=""
+                          required
+                          className="w-full px-6 py-4 bg-sand/10 border border-sand/60 rounded-2xl text-deep-navy placeholder:text-muted/50 focus:ring-2 focus:ring-sunrise focus:border-transparent outline-none transition-all appearance-none cursor-pointer"
+                        >
+                          <option value="" disabled>{t('form.placeholders.select')}</option>
+                          {inquiryKeys.map((k) => (
+                            <option key={k} value={t(`form.options.inquiry.${k}` as 'form.options.inquiry.wholesale')}>
+                              {t(`form.options.inquiry.${k}` as 'form.options.inquiry.wholesale')}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                      <div className="space-y-2">
+                        <label htmlFor="cf-quantity" className="text-xs font-bold uppercase tracking-widest text-deep-navy ml-2">{t('form.labels.quantity')}</label>
+                        <select
+                          id="cf-quantity"
+                          name="quantity"
+                          defaultValue=""
+                          className="w-full px-6 py-4 bg-sand/10 border border-sand/60 rounded-2xl text-deep-navy placeholder:text-muted/50 focus:ring-2 focus:ring-sunrise focus:border-transparent outline-none transition-all appearance-none cursor-pointer"
+                        >
+                          <option value="" disabled>{t('form.placeholders.select')}</option>
+                          {quantityKeys.map((k) => (
+                            <option key={k} value={t(`form.options.quantity.${k}` as 'form.options.quantity.samples')}>
+                              {t(`form.options.quantity.${k}` as 'form.options.quantity.samples')}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                    </div>
+
+                    <fieldset className="space-y-3">
+                      <legend className="text-xs font-bold uppercase tracking-widest text-deep-navy ml-2 mb-3">{t('form.labels.products')}</legend>
+                      <div className="flex flex-wrap gap-2">
+                        {productKeys.map((k) => {
+                          const active = selectedProducts.includes(k);
+                          return (
+                            <button
+                              key={k}
+                              type="button"
+                              aria-pressed={active}
+                              onClick={() => toggleProduct(k)}
+                              className={`px-4 py-2 rounded-full text-sm font-medium border transition-all ${
+                                active
+                                  ? 'bg-deep-navy text-white border-deep-navy'
+                                  : 'bg-white text-deep-navy border-sand hover:border-sunrise'
+                              }`}
+                            >
+                              {t(`form.options.products.${k}` as 'form.options.products.argan')}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </fieldset>
+
                     <div className="space-y-2">
-                      <label className="text-sm font-bold uppercase tracking-widest text-deep-navy ml-4">{t('form.labels.message')}</label>
-                      <textarea 
-                        rows={4}
+                      <label htmlFor="cf-message" className="text-xs font-bold uppercase tracking-widest text-deep-navy ml-2">{t('form.labels.message')} *</label>
+                      <textarea
+                        id="cf-message"
+                        rows={6}
                         name="message"
                         required
-                        placeholder={t('form.placeholders.message')} 
-                        className="w-full px-8 py-6 bg-sand/10 border-none rounded-[2rem] text-deep-navy placeholder:text-muted/50 focus:ring-2 focus:ring-sunrise outline-none transition-all resize-none"
+                        placeholder={t('form.placeholders.message')}
+                        className="w-full px-6 py-5 bg-sand/10 border border-sand/60 rounded-3xl text-deep-navy placeholder:text-muted/50 focus:ring-2 focus:ring-sunrise focus:border-transparent outline-none transition-all resize-y"
                       ></textarea>
                     </div>
 

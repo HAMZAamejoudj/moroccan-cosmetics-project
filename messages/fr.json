@@ -807,14 +807,23 @@
         "email": "Adresse Email",
         "subject": "Sujet",
         "phone": "Numéro de Téléphone",
-        "message": "Votre Message"
+        "message": "Votre Message",
+        "company": "Société",
+        "country": "Pays",
+        "inquiryType": "Type de demande",
+        "quantity": "Quantité estimée",
+        "contactMethod": "Contact préféré",
+        "products": "Produits qui vous intéressent"
       },
       "placeholders": {
         "name": "Votre Nom",
         "email": "email@exemple.com",
         "subject": "Demande de Produits",
         "phone": "+212 ...",
-        "message": "Comment pouvons-nous vous aider aujourd'hui ?"
+        "message": "Comment pouvons-nous vous aider aujourd'hui ?",
+        "company": "Votre société ou marque",
+        "country": "ex. France",
+        "select": "Choisissez une option"
       },
       "btn": "Envoyer le Message",
       "sending": "Envoi en cours...",
@@ -822,7 +831,38 @@
       "successMsg": "Merci pour votre message. Notre équipe vous répondra sous 24 heures.",
       "sendAnother": "Envoyer un autre message",
       "errorMsg": "Une erreur est survenue. Veuillez réessayer ou nous contacter par WhatsApp ou email.",
-      "missingKeyMsg": "Le formulaire n'est pas encore configuré. Veuillez définir NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY."
+      "missingKeyMsg": "Le formulaire n'est pas encore configuré. Veuillez définir NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY.",
+      "options": {
+        "inquiry": {
+          "wholesale": "Commande en gros / vrac",
+          "privateLabel": "Marque blanche (votre marque)",
+          "samples": "Demande d’échantillons",
+          "distribution": "Partenariat de distribution",
+          "other": "Autre question"
+        },
+        "quantity": {
+          "samples": "Échantillons uniquement",
+          "small": "Moins de 100 L / kg",
+          "medium": "100 – 1 000 L / kg",
+          "large": "Plus de 1 000 L / kg",
+          "unsure": "Je ne sais pas encore"
+        },
+        "contact": {
+          "email": "Email",
+          "whatsapp": "WhatsApp",
+          "phone": "Appel téléphonique"
+        },
+        "products": {
+          "argan": "Huile d’argan",
+          "oils": "Autres huiles",
+          "clays": "Argiles & poudres",
+          "hammam": "Savon noir & hammam",
+          "hydrosols": "Eau de rose",
+          "haircare": "Soins cheveux & sérums",
+          "gourmet": "Amlou & épicerie",
+          "packaging": "Emballage & étiquettes"
+        }
+      }
     }
   },
   "PrivateLabelPage": {

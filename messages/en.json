@@ -807,14 +807,23 @@
         "email": "Email Address",
         "subject": "Subject",
         "phone": "Phone Number",
-        "message": "Your Message"
+        "message": "Your Message",
+        "company": "Company",
+        "country": "Country",
+        "inquiryType": "Inquiry Type",
+        "quantity": "Estimated Quantity",
+        "contactMethod": "Preferred Contact",
+        "products": "Products of Interest"
       },
       "placeholders": {
         "name": "Your Name",
         "email": "email@example.com",
         "subject": "Product Inquiry",
         "phone": "+212 ...",
-        "message": "How can we help you today?"
+        "message": "How can we help you today?",
+        "company": "Your company or brand",
+        "country": "e.g. France",
+        "select": "Select an option"
       },
       "btn": "Send Message",
       "sending": "Sending...",
@@ -822,7 +831,38 @@
       "successMsg": "Thank you for reaching out. Our team will get back to you within 24 hours.",
       "sendAnother": "Send another message",
       "errorMsg": "Something went wrong. Please try again or contact us via WhatsApp or email.",
-      "missingKeyMsg": "Contact form is not configured yet. Please set NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY."
+      "missingKeyMsg": "Contact form is not configured yet. Please set NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY.",
+      "options": {
+        "inquiry": {
+          "wholesale": "Wholesale / Bulk order",
+          "privateLabel": "Private label (your brand)",
+          "samples": "Request samples",
+          "distribution": "Distribution partnership",
+          "other": "Other question"
+        },
+        "quantity": {
+          "samples": "Samples only",
+          "small": "Under 100 L / kg",
+          "medium": "100 – 1,000 L / kg",
+          "large": "Over 1,000 L / kg",
+          "unsure": "Not sure yet"
+        },
+        "contact": {
+          "email": "Email",
+          "whatsapp": "WhatsApp",
+          "phone": "Phone call"
+        },
+        "products": {
+          "argan": "Argan oil",
+          "oils": "Other oils",
+          "clays": "Clays & powders",
+          "hammam": "Black soap & hammam",
+          "hydrosols": "Rose water",
+          "haircare": "Hair care & serums",
+          "gourmet": "Amlou & gourmet",
+          "packaging": "Packaging & labels"
+        }
+      }
     }
   },
   "PrivateLabelPage": {

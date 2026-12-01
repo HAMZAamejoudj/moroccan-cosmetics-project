@@ -807,14 +807,23 @@
         "email": "البريد الإلكتروني",
         "subject": "الموضوع",
         "phone": "رقم الهاتف",
-        "message": "رسالتك"
+        "message": "رسالتك",
+        "company": "الشركة",
+        "country": "البلد",
+        "inquiryType": "نوع الطلب",
+        "quantity": "الكمية التقديرية",
+        "contactMethod": "وسيلة التواصل المفضلة",
+        "products": "المنتجات التي تهمك"
       },
       "placeholders": {
         "name": "اسمك",
         "email": "email@example.com",
         "subject": "استفسار عن منتج",
         "phone": "+212 ...",
-        "message": "كيف يمكننا مساعدتك اليوم؟"
+        "message": "كيف يمكننا مساعدتك اليوم؟",
+        "company": "اسم شركتك أو علامتك",
+        "country": "مثال: فرنسا",
+        "select": "اختر خياراً"
       },
       "btn": "إرسال الرسالة",
       "sending": "جاري الإرسال...",
@@ -822,7 +831,38 @@
       "successMsg": "شكراً لتواصلك معنا. سيرد عليك فريقنا خلال 24 ساعة.",
       "sendAnother": "إرسال رسالة أخرى",
       "errorMsg": "حدث خطأ ما. يرجى المحاولة مرة أخرى أو التواصل معنا عبر واتساب أو البريد الإلكتروني.",
-      "missingKeyMsg": "نموذج الاتصال غير مهيأ بعد. يرجى تعيين NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY."
+      "missingKeyMsg": "نموذج الاتصال غير مهيأ بعد. يرجى تعيين NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY.",
+      "options": {
+        "inquiry": {
+          "wholesale": "طلب بالجملة",
+          "privateLabel": "علامة خاصة (علامتك)",
+          "samples": "طلب عينات",
+          "distribution": "شراكة توزيع",
+          "other": "سؤال آخر"
+        },
+        "quantity": {
+          "samples": "عينات فقط",
+          "small": "أقل من 100 لتر / كغ",
+          "medium": "100 – 1000 لتر / كغ",
+          "large": "أكثر من 1000 لتر / كغ",
+          "unsure": "غير محدد بعد"
+        },
+        "contact": {
+          "email": "البريد الإلكتروني",
+          "whatsapp": "واتساب",
+          "phone": "مكالمة هاتفية"
+        },
+        "products": {
+          "argan": "زيت الأركان",
+          "oils": "زيوت أخرى",
+          "clays": "الطين والبودرات",
+          "hammam": "الصابون البلدي والحمام",
+          "hydrosols": "ماء الورد",
+          "haircare": "العناية بالشعر والسيرومات",
+          "gourmet": "أملو ومنتجات غذائية",
+          "packaging": "التغليف والملصقات"
+        }
+      }
     }
   },
   "PrivateLabelPage": {
