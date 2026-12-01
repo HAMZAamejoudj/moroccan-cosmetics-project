@@ -162,7 +162,7 @@ const AboutClient = () => {
           <div className="relative aspect-[4/3] rounded-3xl overflow-hidden border border-[#06142B]/10 shadow-md">
             <Image
               src="/images/home-hero-products.webp"
-              alt="Moroccan cosmetics manufacturing and bulk products in Agadir"
+              alt="Moroccan cosmetics manufacturing and bulk products in Marrakech"
               fill
               className="object-cover object-center"
               sizes="(max-width: 1024px) 100vw, 50vw"

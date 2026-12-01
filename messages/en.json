@@ -82,14 +82,14 @@
     "title": "Direct From the Source",
     "titleAccent": "No Middlemen",
     "titleEnd": "",
-    "description": "We are a Moroccan cosmetics manufacturer based in Agadir. We work with partner cooperatives in the argan region and control every step: sourcing raw materials, pressing, quality testing, filling, labeling and export. That means consistent quality, full traceability and factory-direct wholesale prices for your business.",
+    "description": "We are a Moroccan cosmetics manufacturer based in Marrakech. We work with partner cooperatives in the argan region and control every step: sourcing raw materials, pressing, quality testing, filling, labeling and export. That means consistent quality, full traceability and factory-direct wholesale prices for your business.",
     "gmp": "Full traceability",
     "iso": "Lab-tested batches",
     "bulk": "In-house filling and labeling",
     "private": "Export documentation",
     "bulkSupply": "40+",
     "bulkSub": "COUNTRIES",
-    "b2bExport": "Agadir",
+    "b2bExport": "Marrakech",
     "b2bSub": "MOROCCO"
   },
   "WhyChoose": {
@@ -175,7 +175,7 @@
     "siteLinks": "Pages",
     "contact": "Export Contact",
     "facility": "Manufacturing Facility",
-    "location": "Industrial Zone, Morocco",
+    "location": "JW8W+XC8, Rue El Bayrouni, Marrakech 40150, Morocco",
     "logistics": "Logistics Partners",
     "payment": "Payment Methods",
     "description": "Moroccan cosmetics manufacturer and beauty products supplier. We offer wholesale, bulk, and private label B2B export solutions with natural quality and global standards."
@@ -183,7 +183,7 @@
   "About": {
     "metadata": {
       "title": "About Us | Moroccan Cosmetics Manufacturer and Exporter",
-      "description": "Meet the Moroccan team behind our argan oil and natural cosmetics. Years of manufacturing, cooperative sourcing and export to 50+ countries from Agadir."
+      "description": "Meet the Moroccan team behind our argan oil and natural cosmetics. Years of manufacturing, cooperative sourcing and export to 50+ countries from Marrakech."
     },
     "hero": {
       "title": "About Moroccan Cosmetics",
@@ -193,14 +193,14 @@
     "whoWeAre": {
       "badge": "Professional and Transparent",
       "title": "Who We Are",
-      "p1": "We are a Moroccan-based manufacturer and wholesale supplier specializing in organic beauty products. Located in Agadir, the heart of argan oil country, we work closely with women's cooperatives, eco-certified labs, and international partners to deliver pure, effective skincare ingredients to clients worldwide.",
+      "p1": "We are a Moroccan-based manufacturer and wholesale supplier specializing in organic beauty products. Located in Marrakech, close to Morocco’s argan region, we work closely with women's cooperatives, eco-certified labs, and international partners to deliver pure, effective skincare ingredients to clients worldwide.",
       "p2": "Our team combines local knowledge with global quality standards — from cooperative sourcing and cold pressing to filling, labeling and export-ready documentation."
     },
     "story": {
       "badge": "Authentic and Human",
       "title": "Our Story",
       "p1": "We're more than just a supplier — we're storytellers of Moroccan heritage. From desert oils to Atlas botanicals, our products are crafted with care, tradition, and respect for nature.",
-      "p2": "Moroccan Cosmetics was founded in Agadir with a clear goal: give international brands direct access to authentic Moroccan beauty ingredients without the uncertainty of middlemen. What began as a small export operation has grown into a manufacturing partner for brands in 50+ countries."
+      "p2": "Moroccan Cosmetics was founded in Marrakech with a clear goal: give international brands direct access to authentic Moroccan beauty ingredients without the uncertainty of middlemen. What began as a small export operation has grown into a manufacturing partner for brands in 50+ countries."
     },
     "milestones": {
       "badge": "Our Journey Through Time",
@@ -220,8 +220,8 @@
     },
     "facility": {
       "badge": "Our Facility",
-      "title": "Manufacturing in Agadir",
-      "description": "Our production site in Agadir includes pressing, filtration, filling, labeling and climate-controlled storage. Every batch is traceable from cooperative to final bottle, with lab testing, COA and MSDS for B2B partners."
+      "title": "Manufacturing in Marrakech",
+      "description": "Our production site in Marrakech includes pressing, filtration, filling, labeling and climate-controlled storage. Every batch is traceable from cooperative to final bottle, with lab testing, COA and MSDS for B2B partners."
     },
     "cooperatives": {
       "badge": "Social Impact",
@@ -781,7 +781,7 @@
       },
       "location": {
         "title": "Location",
-        "info": "Agadir, Morocco",
+        "info": "Marrakech, Morocco",
         "sub": "Premium Sourcing Hub"
       }
     },

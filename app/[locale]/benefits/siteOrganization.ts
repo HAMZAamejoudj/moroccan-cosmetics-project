@@ -6,4 +6,11 @@ export const siteOrganizationSchema = {
   '@type': 'Organization' as const,
   name: SITE_ORGANIZATION_NAME,
   logo: { '@type': 'ImageObject' as const, url: SITE_LOGO_URL },
+  address: {
+    '@type': 'PostalAddress' as const,
+    streetAddress: 'JW8W+XC8, Rue El Bayrouni',
+    addressLocality: 'Marrakech',
+    postalCode: '40150',
+    addressCountry: 'MA',
+  },
 };

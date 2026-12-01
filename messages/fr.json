@@ -82,14 +82,14 @@
     "title": "Directement à la Source",
     "titleAccent": "Sans Intermédiaires",
     "titleEnd": "",
-    "description": "Nous sommes un fabricant de cosmétiques marocains basé à Agadir. Nous travaillons avec des coopératives partenaires dans la région de l'argan et maîtrisons chaque étape : approvisionnement, pressage, tests qualité, conditionnement, étiquetage et export. Qualité constante, traçabilité complète et prix grossiste direct usine.",
+    "description": "Nous sommes un fabricant de cosmétiques marocains basé à Marrakech. Nous travaillons avec des coopératives partenaires dans la région de l'argan et maîtrisons chaque étape : approvisionnement, pressage, tests qualité, conditionnement, étiquetage et export. Qualité constante, traçabilité complète et prix grossiste direct usine.",
     "gmp": "Traçabilité complète",
     "iso": "Lots testés en laboratoire",
     "bulk": "Conditionnement sur site",
     "private": "Documentation export",
     "bulkSupply": "40+",
     "bulkSub": "PAYS",
-    "b2bExport": "Agadir",
+    "b2bExport": "Marrakech",
     "b2bSub": "MAROC"
   },
   "WhyChoose": {
@@ -175,7 +175,7 @@
     "siteLinks": "Pages",
     "contact": "Contact Export",
     "facility": "Unité de Fabrication",
-    "location": "Zone Industrielle, Maroc",
+    "location": "JW8W+XC8, Rue El Bayrouni, Marrakech 40150, Maroc",
     "logistics": "Partenaires Logistiques",
     "payment": "Moyens de Paiement",
     "description": "Fabricant de cosmétiques marocains et fournisseur de produits de beauté. Nous proposons des solutions d'exportation B2B en gros, en vrac et en marque blanche avec une qualité naturelle et des normes mondiales."
@@ -183,7 +183,7 @@
   "About": {
     "metadata": {
       "title": "À Propos | Fabricant et Exportateur de Cosmétiques Marocains",
-      "description": "Rencontrez l'équipe marocaine derrière nos huiles d'argan et cosmétiques naturels. Fabrication, coopératives et export vers plus de 50 pays depuis Agadir."
+      "description": "Rencontrez l'équipe marocaine derrière nos huiles d'argan et cosmétiques naturels. Fabrication, coopératives et export vers plus de 50 pays depuis Marrakech."
     },
     "hero": {
       "title": "À Propos de Moroccan Cosmetics",
@@ -193,14 +193,14 @@
     "whoWeAre": {
       "badge": "Professionnel et Transparent",
       "title": "Qui Sommes-Nous",
-      "p1": "Nous sommes un fabricant et fournisseur grossiste marocain spécialisé dans les produits de beauté bio. Basés à Agadir, au cœur du pays de l'argan, nous travaillons avec des coopératives de femmes, des laboratoires certifiés et des partenaires internationaux.",
+      "p1": "Nous sommes un fabricant et fournisseur grossiste marocain spécialisé dans les produits de beauté bio. Basés à Marrakech, à proximité de la région de l'argan, nous travaillons avec des coopératives de femmes, des laboratoires certifiés et des partenaires internationaux.",
       "p2": "Notre équipe allie savoir-faire local et normes qualité internationales — de l'approvisionnement au pressage, conditionnement, étiquetage et documentation export."
     },
     "story": {
       "badge": "Authentique et Humain",
       "title": "Notre Histoire",
       "p1": "Nous sommes plus qu'un fournisseur — nous racontons l'héritage marocain. Des huiles du désert aux botaniques de l'Atlas, nos produits reflètent soin, tradition et respect de la nature.",
-      "p2": "Moroccan Cosmetics a été fondée à Agadir pour donner aux marques internationales un accès direct aux ingrédients marocains authentiques, sans intermédiaires. Aujourd'hui nous accompagnons des clients dans plus de 50 pays."
+      "p2": "Moroccan Cosmetics a été fondée à Marrakech pour donner aux marques internationales un accès direct aux ingrédients marocains authentiques, sans intermédiaires. Aujourd'hui nous accompagnons des clients dans plus de 50 pays."
     },
     "milestones": {
       "badge": "Notre Parcours",
@@ -220,8 +220,8 @@
     },
     "facility": {
       "badge": "Notre Site",
-      "title": "Fabrication à Agadir",
-      "description": "Notre site à Agadir comprend pressage, filtration, conditionnement, étiquetage et stockage climatisé. Chaque lot est traçable de la coopérative au flacon final, avec COA et FDS."
+      "title": "Fabrication à Marrakech",
+      "description": "Notre site à Marrakech comprend pressage, filtration, conditionnement, étiquetage et stockage climatisé. Chaque lot est traçable de la coopérative au flacon final, avec COA et FDS."
     },
     "cooperatives": {
       "badge": "Impact Social",
@@ -781,7 +781,7 @@
       },
       "location": {
         "title": "Localisation",
-        "info": "Agadir, Maroc",
+        "info": "Marrakech, Maroc",
         "sub": "Centre d'approvisionnement Premium"
       }
     },

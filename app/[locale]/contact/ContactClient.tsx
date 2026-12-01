@@ -89,7 +89,7 @@ export default function ContactClient() {
     { 
       title: t('cards.location.title'), 
       info: t('cards.location.info'), 
-      link: "#",
+      link: "https://www.google.com/maps/search/?api=1&query=JW8W%2BXC8%2C%20Rue%20El%20Bayrouni%2C%20Marrakech%2040150%2C%20Morocco",
       icon: MapPin,
       color: "bg-deep-navy/10 text-deep-navy",
       sub: t('cards.location.sub')

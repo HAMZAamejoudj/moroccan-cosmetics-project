@@ -118,7 +118,14 @@ const Footer = () => {
             <ul className="space-y-6">
               <li className="flex items-start gap-4 text-sm text-muted-light">
                 <MapPin className="text-sunrise flex-shrink-0" size={20} />
-                <span>{t('facility')}<br />{t('location')}</span>
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=JW8W%2BXC8%2C%20Rue%20El%20Bayrouni%2C%20Marrakech%2040150%2C%20Morocco"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-sunrise transition-colors"
+                >
+                  {t('facility')}<br />{t('location')}
+                </a>
               </li>
               <li className="flex items-center gap-4 text-sm text-muted-light">
                 <Phone className="text-sunrise flex-shrink-0" size={20} />
