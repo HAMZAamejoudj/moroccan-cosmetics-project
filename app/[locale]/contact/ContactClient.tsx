@@ -81,7 +81,7 @@ export default function ContactClient() {
     { 
       title: t('cards.email.title'), 
       info: t('cards.email.info'), 
-      link: "mailto:contact@moroccancosmetics.com",
+      link: `mailto:${siteConfig.exportEmail}`,
       icon: Mail,
       color: "bg-sunrise/10 text-sunrise",
       sub: t('cards.email.sub')

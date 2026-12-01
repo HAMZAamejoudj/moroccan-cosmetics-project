@@ -4,5 +4,5 @@ export const siteConfig = {
   phoneDisplay: '+212 641-517831',
   phoneTel: '+212641517831',
   whatsappUrl: 'https://wa.me/212641517831',
-  exportEmail: 'orders@moroccanorganica.com',
+  exportEmail: 'contact@moroccan-cosmetics.com',
 };
