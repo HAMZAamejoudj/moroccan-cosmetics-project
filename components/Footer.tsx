@@ -47,7 +47,7 @@ const Footer = () => {
   return (
     <footer className="bg-deep-navy text-white pt-24 pb-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-16 mb-20">
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-16 lg:gap-10 xl:gap-16 mb-20">
           {/* Branding Column */}
           <div className="space-y-8 lg:col-span-1 flex flex-col items-center lg:items-start text-center lg:text-left">
             <Link
@@ -135,7 +135,7 @@ const Footer = () => {
               </li>
               <li className="flex items-center gap-4 text-sm text-muted-light">
                 <Mail className="text-sunrise flex-shrink-0" size={20} />
-                <a href={`mailto:${siteConfig.exportEmail}`} className="hover:text-sunrise transition-colors">
+                <a href={`mailto:${siteConfig.exportEmail}`} className="hover:text-sunrise transition-colors whitespace-nowrap">
                   {siteConfig.exportEmail}
                 </a>
               </li>
