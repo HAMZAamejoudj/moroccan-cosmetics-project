@@ -83,7 +83,7 @@ const Navbar = () => {
                 alt="Moroccan Cosmetics - home" 
                 width={220} 
                 height={80} 
-                className="h-14 md:h-[68px] w-auto rounded-sm"
+                className="h-14 md:h-[68px] w-auto rounded-sm logo-animated"
                 priority
               />
             </Link>
