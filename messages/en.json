@@ -816,7 +816,13 @@
         "phone": "+212 ...",
         "message": "How can we help you today?"
       },
-      "btn": "Send Message"
+      "btn": "Send Message",
+      "sending": "Sending...",
+      "successTitle": "Message Sent!",
+      "successMsg": "Thank you for reaching out. Our team will get back to you within 24 hours.",
+      "sendAnother": "Send another message",
+      "errorMsg": "Something went wrong. Please try again or contact us via WhatsApp or email.",
+      "missingKeyMsg": "Contact form is not configured yet. Please set NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY."
     }
   },
   "PrivateLabelPage": {

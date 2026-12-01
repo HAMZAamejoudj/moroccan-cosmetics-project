@@ -1,7 +1,6 @@
 'use client';
 
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useState } from 'react';
 import { 
   Mail, 
   MapPin, 
@@ -9,13 +8,67 @@ import {
   MessageCircle, 
   CheckCircle2, 
   ArrowRight,
-  Clock
+  Clock,
+  Loader2,
+  AlertCircle
 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { siteConfig } from '@/lib/siteConfig';
 
+const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
+
 export default function ContactClient() {
   const t = useTranslations('Contact');
+  const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
+  const [errorMessage, setErrorMessage] = useState('');
+
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setErrorMessage('');
+
+    const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY?.trim() || '';
+    if (!accessKey || accessKey === 'your_web3forms_access_key_here') {
+      setStatus('error');
+      setErrorMessage(t('form.missingKeyMsg'));
+      return;
+    }
+
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+
+    setStatus('submitting');
+    try {
+      const response = await fetch(WEB3FORMS_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: accessKey,
+          from_name: siteConfig.brandName,
+          name: formData.get('name'),
+          email: formData.get('email'),
+          subject: formData.get('subject') || 'New Contact Inquiry',
+          phone: formData.get('phone') || '',
+          message: formData.get('message'),
+          botcheck: Boolean(formData.get('botcheck')),
+        }),
+      });
+
+      const data = await response.json();
+      if (response.ok && data.success) {
+        form.reset();
+        setStatus('success');
+      } else {
+        setStatus('error');
+        setErrorMessage(data?.message || t('form.errorMsg'));
+      }
+    } catch {
+      setStatus('error');
+      setErrorMessage(t('form.errorMsg'));
+    }
+  }
 
   const contactCards = [
     { 
@@ -145,59 +198,112 @@ export default function ContactClient() {
                   <p className="text-muted">{t('form.description')}</p>
                 </div>
 
-                <form className="space-y-6">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div className="space-y-2">
-                      <label className="text-sm font-bold uppercase tracking-widest text-deep-navy ml-4">{t('form.labels.name')}</label>
-                      <input 
-                        type="text" 
-                        placeholder={t('form.placeholders.name')} 
-                        className="w-full px-8 py-5 bg-sand/10 border-none rounded-full text-deep-navy placeholder:text-muted/50 focus:ring-2 focus:ring-sunrise outline-none transition-all"
-                      />
+                {status === 'success' ? (
+                  <div className="p-8 bg-teal/10 border border-teal/20 rounded-[2rem] text-center space-y-4">
+                    <div className="w-16 h-16 bg-teal/20 text-teal rounded-full flex items-center justify-center mx-auto">
+                      <CheckCircle2 className="w-8 h-8" />
                     </div>
-                    <div className="space-y-2">
-                      <label className="text-sm font-bold uppercase tracking-widest text-deep-navy ml-4">{t('form.labels.email')}</label>
-                      <input 
-                        type="email" 
-                        placeholder={t('form.placeholders.email')} 
-                        className="w-full px-8 py-5 bg-sand/10 border-none rounded-full text-deep-navy placeholder:text-muted/50 focus:ring-2 focus:ring-sunrise outline-none transition-all"
-                      />
-                    </div>
+                    <h4 className="text-2xl font-serif font-bold text-deep-navy">{t('form.successTitle')}</h4>
+                    <p className="text-muted">{t('form.successMsg')}</p>
+                    <button
+                      type="button"
+                      onClick={() => setStatus('idle')}
+                      className="px-8 py-3 bg-deep-navy text-white rounded-full font-bold text-sm hover:bg-sunrise hover:text-deep-navy transition-all"
+                    >
+                      {t('form.sendAnother')}
+                    </button>
                   </div>
+                ) : (
+                  <form onSubmit={handleSubmit} className="space-y-6">
+                    <input
+                      type="checkbox"
+                      name="botcheck"
+                      className="hidden"
+                      tabIndex={-1}
+                      autoComplete="off"
+                    />
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div className="space-y-2">
-                      <label className="text-sm font-bold uppercase tracking-widest text-deep-navy ml-4">{t('form.labels.subject')}</label>
-                      <input 
-                        type="text" 
-                        placeholder={t('form.placeholders.subject')} 
-                        className="w-full px-8 py-5 bg-sand/10 border-none rounded-full text-deep-navy placeholder:text-muted/50 focus:ring-2 focus:ring-sunrise outline-none transition-all"
-                      />
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      <div className="space-y-2">
+                        <label className="text-sm font-bold uppercase tracking-widest text-deep-navy ml-4">{t('form.labels.name')}</label>
+                        <input 
+                          type="text"
+                          name="name"
+                          required
+                          placeholder={t('form.placeholders.name')} 
+                          className="w-full px-8 py-5 bg-sand/10 border-none rounded-full text-deep-navy placeholder:text-muted/50 focus:ring-2 focus:ring-sunrise outline-none transition-all"
+                        />
+                      </div>
+                      <div className="space-y-2">
+                        <label className="text-sm font-bold uppercase tracking-widest text-deep-navy ml-4">{t('form.labels.email')}</label>
+                        <input 
+                          type="email"
+                          name="email"
+                          required
+                          placeholder={t('form.placeholders.email')} 
+                          className="w-full px-8 py-5 bg-sand/10 border-none rounded-full text-deep-navy placeholder:text-muted/50 focus:ring-2 focus:ring-sunrise outline-none transition-all"
+                        />
+                      </div>
                     </div>
-                    <div className="space-y-2">
-                      <label className="text-sm font-bold uppercase tracking-widest text-deep-navy ml-4">{t('form.labels.phone')}</label>
-                      <input 
-                        type="text" 
-                        placeholder={t('form.placeholders.phone')} 
-                        className="w-full px-8 py-5 bg-sand/10 border-none rounded-full text-deep-navy placeholder:text-muted/50 focus:ring-2 focus:ring-sunrise outline-none transition-all"
-                      />
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      <div className="space-y-2">
+                        <label className="text-sm font-bold uppercase tracking-widest text-deep-navy ml-4">{t('form.labels.subject')}</label>
+                        <input 
+                          type="text"
+                          name="subject"
+                          placeholder={t('form.placeholders.subject')} 
+                          className="w-full px-8 py-5 bg-sand/10 border-none rounded-full text-deep-navy placeholder:text-muted/50 focus:ring-2 focus:ring-sunrise outline-none transition-all"
+                        />
+                      </div>
+                      <div className="space-y-2">
+                        <label className="text-sm font-bold uppercase tracking-widest text-deep-navy ml-4">{t('form.labels.phone')}</label>
+                        <input 
+                          type="tel"
+                          name="phone"
+                          placeholder={t('form.placeholders.phone')} 
+                          className="w-full px-8 py-5 bg-sand/10 border-none rounded-full text-deep-navy placeholder:text-muted/50 focus:ring-2 focus:ring-sunrise outline-none transition-all"
+                        />
+                      </div>
                     </div>
-                  </div>
 
-                  <div className="space-y-2">
-                    <label className="text-sm font-bold uppercase tracking-widest text-deep-navy ml-4">{t('form.labels.message')}</label>
-                    <textarea 
-                      rows={4} 
-                      placeholder={t('form.placeholders.message')} 
-                      className="w-full px-8 py-6 bg-sand/10 border-none rounded-[2rem] text-deep-navy placeholder:text-muted/50 focus:ring-2 focus:ring-sunrise outline-none transition-all resize-none"
-                    ></textarea>
-                  </div>
+                    <div className="space-y-2">
+                      <label className="text-sm font-bold uppercase tracking-widest text-deep-navy ml-4">{t('form.labels.message')}</label>
+                      <textarea 
+                        rows={4}
+                        name="message"
+                        required
+                        placeholder={t('form.placeholders.message')} 
+                        className="w-full px-8 py-6 bg-sand/10 border-none rounded-[2rem] text-deep-navy placeholder:text-muted/50 focus:ring-2 focus:ring-sunrise outline-none transition-all resize-none"
+                      ></textarea>
+                    </div>
 
-                  <button className="w-full py-6 bg-deep-navy text-white rounded-full font-bold text-lg hover:bg-sunrise hover:text-deep-navy transition-all shadow-xl flex items-center justify-center gap-3 group">
-                    {t('form.btn')}
-                    <Send className="w-5 h-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-                  </button>
-                </form>
+                    {status === 'error' && (
+                      <div className="flex items-center gap-3 p-4 bg-red-50 text-red-700 rounded-2xl border border-red-200 text-sm">
+                        <AlertCircle className="w-5 h-5 shrink-0" />
+                        <span>{errorMessage}</span>
+                      </div>
+                    )}
+
+                    <button
+                      type="submit"
+                      disabled={status === 'submitting'}
+                      className="w-full py-6 bg-deep-navy text-white rounded-full font-bold text-lg hover:bg-sunrise hover:text-deep-navy transition-all shadow-xl flex items-center justify-center gap-3 group disabled:opacity-60 disabled:cursor-not-allowed"
+                    >
+                      {status === 'submitting' ? (
+                        <>
+                          <Loader2 className="w-5 h-5 animate-spin" />
+                          {t('form.sending')}
+                        </>
+                      ) : (
+                        <>
+                          {t('form.btn')}
+                          <Send className="w-5 h-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+                        </>
+                      )}
+                    </button>
+                  </form>
+                )}
               </div>
             </div>
 
