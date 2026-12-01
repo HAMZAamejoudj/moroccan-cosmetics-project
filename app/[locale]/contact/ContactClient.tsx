@@ -8,7 +8,6 @@ import {
   MessageCircle, 
   CheckCircle2, 
   ArrowRight,
-  Clock,
   Loader2,
   AlertCircle
 } from 'lucide-react';
@@ -162,10 +161,6 @@ export default function ContactClient() {
                       <p className="text-deep-navy font-medium text-sm leading-relaxed">{item}</p>
                     </div>
                   ))}
-                </div>
-                <div className="flex items-center gap-3 p-4 bg-teal/5 text-teal rounded-xl inline-flex">
-                  <Clock className="w-5 h-5" />
-                  <span className="font-bold">{t('help.response')}</span>
                 </div>
               </div>
 
