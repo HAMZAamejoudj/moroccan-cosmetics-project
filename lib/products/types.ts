@@ -1,6 +1,4 @@
-import { HomeBestSellerId } from '../homeBestSellers';
-
-export type ProductCategory = 'oils' | 'powders' | 'traditional' | 'hydrosols';
+export type ProductCategory = 'oils' | 'powders' | 'traditional' | 'hydrosols' | 'haircare' | 'gourmet';
 
 export interface ProductBenefit {
   title: string;
@@ -13,6 +11,10 @@ export interface ProductFaq {
 }
 
 export interface ProductLocalizedContent {
+  /** Optional SEO <title> (≈60 chars). Falls back to name + suffix. */
+  seoTitle?: string;
+  /** Optional meta description (≈155 chars). Falls back to shortDesc. */
+  metaDescription?: string;
   name: string;
   subtitle: string;
   badge: string;
@@ -27,7 +29,7 @@ export interface ProductLocalizedContent {
 }
 
 export interface ProductItem {
-  id: HomeBestSellerId;
+  id: string;
   slug: string;
   image: string;
   category: ProductCategory;

@@ -35,6 +35,8 @@ export default function ProductsCatalogClient({ locale }: ProductsCatalogClientP
     powders: isAr ? 'بودرات وأطيان معدنية' : isFr ? 'Poudres & Argiles' : 'Clays & Botanical Powders',
     traditional: isAr ? 'منتجات الحمام التقليدي' : isFr ? 'Soins traditionnels hammam' : 'Traditional Hammam Care',
     hydrosols: isAr ? 'مقطرات ومياه زهرية' : isFr ? 'Eaux florales & hydrolats' : 'Pure Hydrosols',
+    haircare: isAr ? 'العناية بالشعر والسيرومات' : isFr ? 'Soins cheveux & sérums' : 'Hair Care & Serums',
+    gourmet: isAr ? 'منتجات غذائية مغربية' : isFr ? 'Épicerie fine marocaine' : 'Moroccan Gourmet Food',
     viewDetails: isAr ? 'التفاصيل والطلب بالجملة' : isFr ? 'Détails & Devis en gros' : 'View Details & Specs',
     noResults: isAr ? 'لم يتم العثور على أي منتج مطابق لمعايير البحث الخاصة بك.' : isFr ? 'Aucun produit ne correspond à vos critères de recherche.' : 'No products matched your search criteria.',
     noResultsTitle: isAr ? 'لا توجد نتائج مطابقة' : isFr ? 'Aucun produit trouvé' : 'No products found',
@@ -51,6 +53,8 @@ export default function ProductsCatalogClient({ locale }: ProductsCatalogClientP
     { id: 'powders', label: ui.powders },
     { id: 'traditional', label: ui.traditional },
     { id: 'hydrosols', label: ui.hydrosols },
+    { id: 'haircare', label: ui.haircare },
+    { id: 'gourmet', label: ui.gourmet },
   ];
 
   const filteredProducts = useMemo(() => {

@@ -31,8 +31,8 @@ export async function generateMetadata({
       : ' | Moroccan Cosmetics Wholesale & Private Label';
 
   return buildPageMetadata({
-    title: `${content.name}${seoTitleSuffix}`,
-    description: content.shortDesc,
+    title: content.seoTitle || `${content.name}${seoTitleSuffix}`,
+    description: content.metaDescription || content.shortDesc,
     locale,
     path: `/products/${slug}`,
     hreflangLocales: [...ALL_LOCALES],
@@ -65,7 +65,8 @@ export default async function ProductDetailPage({
     '@type': 'Product',
     name: content.name,
     image: `${SITE_ORIGIN}${product.image}`,
-    description: content.shortDesc,
+    description: content.metaDescription || content.shortDesc,
+    sku: product.slug,
     brand: {
       '@type': 'Brand',
       name: 'Moroccan Cosmetics',
@@ -82,12 +83,30 @@ export default async function ProductDetailPage({
     },
   };
 
+  const faqJsonLd = content.faqs.length
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: content.faqs.map((faq) => ({
+          '@type': 'Question',
+          name: faq.q,
+          acceptedAnswer: { '@type': 'Answer', text: faq.a },
+        })),
+      }
+    : null;
+
   return (
     <main>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+      {faqJsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        />
+      )}
       <ProductDetailView product={product} locale={currentLocale} />
     </main>
   );

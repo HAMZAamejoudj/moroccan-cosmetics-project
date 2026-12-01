@@ -12,6 +12,14 @@ import { pricklyPearProduct } from './items/pricklyPear';
 import { blackSoapProduct } from './items/blackSoap';
 import { ghassoulProduct } from './items/ghassoul';
 import { sidrProduct } from './items/sidr';
+import { almondJojobaProduct } from './items/almondJojoba';
+import { blackSeedCastorProduct } from './items/blackSeedCastor';
+import { akerFassiPotProduct } from './items/akerFassiPot';
+import { kessaGloveProduct } from './items/kessaGlove';
+import { tbrimaProduct } from './items/tbrima';
+import { rosemaryShampooProduct } from './items/rosemaryShampoo';
+import { serumOilProduct } from './items/serumOil';
+import { amlouProduct } from './items/amlou';
 
 export * from './types';
 
@@ -28,6 +36,14 @@ export const productsList: ProductItem[] = [
   blackSoapProduct,
   ghassoulProduct,
   sidrProduct,
+  almondJojobaProduct,
+  blackSeedCastorProduct,
+  akerFassiPotProduct,
+  kessaGloveProduct,
+  tbrimaProduct,
+  rosemaryShampooProduct,
+  serumOilProduct,
+  amlouProduct,
 ];
 
 export function getAllProducts(): ProductItem[] {
@@ -38,7 +54,7 @@ export function getProductBySlug(slug: string): ProductItem | undefined {
   return productsList.find((p) => p.slug === slug);
 }
 
-export function getProductById(id: HomeBestSellerId): ProductItem | undefined {
+export function getProductById(id: HomeBestSellerId | string): ProductItem | undefined {
   return productsList.find((p) => p.id === id);
 }
 
