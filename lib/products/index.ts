@@ -15,7 +15,6 @@ import { sidrProduct } from './items/sidr';
 import { sweetAlmondProduct } from './items/sweetAlmond';
 import { jojobaProduct } from './items/jojoba';
 import { blackSeedCastorProduct } from './items/blackSeedCastor';
-import { akerFassiPotProduct } from './items/akerFassiPot';
 import { kessaGloveProduct } from './items/kessaGlove';
 import { tbrimaProduct } from './items/tbrima';
 import { rosemaryShampooProduct } from './items/rosemaryShampoo';
@@ -40,7 +39,6 @@ export const productsList: ProductItem[] = [
   sweetAlmondProduct,
   jojobaProduct,
   blackSeedCastorProduct,
-  akerFassiPotProduct,
   kessaGloveProduct,
   tbrimaProduct,
   rosemaryShampooProduct,

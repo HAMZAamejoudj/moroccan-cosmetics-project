@@ -25,7 +25,7 @@ const Hero = () => {
           fill
           priority
           sizes="100vw"
-          className="object-cover object-[72%_center]"
+          className="object-cover object-[72%_62%]"
         />
       </div>
       <div className="hero-gradient__content max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
@@ -33,7 +33,7 @@ const Hero = () => {
           initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
-          className="max-w-md sm:max-w-lg md:max-w-[30rem] rounded-2xl border border-white/15 bg-[#06142B]/60 backdrop-blur-md shadow-2xl shadow-black/30 p-6 sm:p-7 md:p-8 space-y-4 sm:space-y-5"
+          className="max-w-md sm:max-w-lg md:max-w-[30rem] rounded-2xl border border-white/25 bg-[#06142B]/35 backdrop-blur-[2px] shadow-2xl shadow-black/20 p-6 sm:p-7 md:p-8 space-y-4 sm:space-y-5"
         >
           <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] text-[#E8F4FF]">
             {t('badge')}

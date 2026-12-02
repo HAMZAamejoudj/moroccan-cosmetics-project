@@ -13,11 +13,11 @@ export const tbrimaProduct: ProductItem = {
   moq: '25 kg (Bulk) / 300 Units (Private Label)',
   certifications: ['COA per batch', 'Microbiology test on request', 'Custom formula'],
   en: {
-    seoTitle: 'Moroccan Tbrima Powder Wholesale | Bridal Hammam Body Scrub',
+    seoTitle: 'Moroccan Tbrima Powder Wholesale | Bridal Hammam Herbal Powder',
     metaDescription:
-      'Wholesale Moroccan Tbrima (Tabrima) powder — the traditional bridal hammam body mask with ghassoul, rose, aker fassi & herbs. Bulk bags or private label jars.',
-    name: 'Moroccan Tbrima Powder (Tabrima Bridal Body Mask)',
-    subtitle: 'Traditional Hammam Herbal Scrub & Mask — Bulk & Private Label',
+      'Wholesale Moroccan Tbrima (Tabrima) powder — the traditional bridal hammam herbal body powder with ghassoul, rose, aker fassi & herbs. Bulk bags or private label jars.',
+    name: 'Moroccan Tbrima Powder (Tabrima Herbal Powder)',
+    subtitle: 'Traditional Hammam Herbal Powder — Bulk & Private Label',
     badge: 'Bridal Hammam Secret',
     shortDesc:
       'Tbrima (Tabrima) is the traditional Moroccan herbal powder used by brides in the hammam to cleanse, exfoliate, brighten and perfume the skin.',
@@ -34,10 +34,10 @@ export const tbrimaProduct: ProductItem = {
       { title: 'Delicate Natural Fragrance', desc: 'Rose and herbs leave a soft, authentic Moroccan scent on the skin.' }
     ],
     applications: [
-      'Hammam body masks and scrubs',
+      'Hammam herbal body powder treatments',
       'Bridal and pre-wedding beauty rituals',
       'Spa body wraps and treatments',
-      'Natural clay face and body masks',
+      'Natural clay and herbal body powders',
       'Moroccan hammam gift kits'
     ],
     bulkPackaging: [
@@ -62,9 +62,9 @@ export const tbrimaProduct: ProductItem = {
   fr: {
     seoTitle: 'Tbrima Marocaine en Gros | Poudre de Hammam de la Mariée',
     metaDescription:
-      'Poudre Tbrima (Tabrima) marocaine en gros : masque et gommage traditionnel des mariées au hammam, avec ghassoul, rose, aker fassi et plantes. Vrac ou marque blanche.',
-    name: 'Tbrima Marocaine (Tabrima, Masque Corps de la Mariée)',
-    subtitle: 'Gommage et masque traditionnel du hammam — vrac & marque blanche',
+      'Poudre Tbrima (Tabrima) marocaine en gros : poudre d’herbes traditionnelle des mariées au hammam, avec ghassoul, rose, aker fassi et plantes. Vrac ou marque blanche.',
+    name: 'Poudre de Tbrima Marocaine (Tabrima)',
+    subtitle: 'Poudre d’herbes traditionnelle du hammam — vrac & marque blanche',
     badge: 'Secret des mariées',
     shortDesc:
       'La Tbrima (Tabrima) est la poudre de plantes traditionnelle utilisée par les mariées marocaines au hammam pour purifier, exfolier, illuminer et parfumer la peau.',
@@ -81,10 +81,10 @@ export const tbrimaProduct: ProductItem = {
       { title: 'Parfum naturel délicat', desc: 'Rose et plantes laissent une senteur marocaine authentique.' }
     ],
     applications: [
-      'Masques et gommages corps au hammam',
+      'Soins en poudre aux plantes au hammam',
       'Rituels de beauté avant mariage',
       'Enveloppements et soins spa',
-      'Masques visage et corps à l’argile',
+      'Poudres corporelles à l’argile et aux plantes',
       'Coffrets cadeaux hammam'
     ],
     bulkPackaging: [
@@ -107,14 +107,14 @@ export const tbrimaProduct: ProductItem = {
     ]
   },
   ar: {
-    seoTitle: 'التبريمة المغربية بالجملة | خلطة حمام العروس التقليدية',
+    seoTitle: 'بودرة التبريمة المغربية بالجملة | بودرة أعشاب حمام العروس',
     metaDescription:
-      'التبريمة المغربية (التبريمة البلدية) بالجملة: ماسك وتقشير العروس التقليدي في الحمام بالغاسول والورد والعكر الفاسي والأعشاب. بالجملة أو بعلامتكم الخاصة.',
-    name: 'التبريمة المغربية (خلطة حمام العروس)',
-    subtitle: 'ماسك وتقشير الحمام التقليدي — بالجملة وبالعلامة الخاصة',
+      'بودرة التبريمة المغربية بالجملة: بودرة الأعشاب التقليدية لحمام العروس بالغاسول والورد والعكر الفاسي والأعشاب. بالجملة أو بعلامتكم الخاصة.',
+    name: 'بودرة التبريمة المغربية (التبريمة التقليدية)',
+    subtitle: 'بودرة أعشاب الحمام التقليدية — بالجملة وبالعلامة الخاصة',
     badge: 'سر جمال العروس',
     shortDesc:
-      'التبريمة خلطة أعشاب مغربية تقليدية تستعملها العروس في الحمام لتنظيف البشرة وتقشيرها وتفتيح مظهرها وتعطيرها.',
+      'بودرة التبريمة هي خلطة أعشاب مغربية تقليدية تستعملها العروس في الحمام لتنظيف البشرة وتقشيرها وتفتيح مظهرها وتعطيرها.',
     headline: 'طقس إشراقة العروس المغربية — منتج نادر لا يبيعه منافسوكم',
     description: [
       'التبريمة، وتسمى أيضاً السقلة، بودرة جمال مغربية تقليدية تحضر للعروس قبل الزفاف. تجمع بين الطين الطبيعي والورود والأعشاب والحبوب المجففة المطحونة على الحجر إلى بودرة ناعمة وعطرة.',
@@ -128,10 +128,10 @@ export const tbrimaProduct: ProductItem = {
       { title: 'رائحة طبيعية رقيقة', desc: 'الورد والأعشاب تتركان رائحة مغربية أصيلة.' }
     ],
     applications: [
-      'ماسكات وتقشير الجسم في الحمام',
+      'علاجات الجسم ببودرة الأعشاب في الحمام',
       'طقوس جمال العروس قبل الزفاف',
       'لفائف وعلاجات السبا',
-      'ماسكات طين للوجه والجسم',
+      'بودرات طبيعية من الطين والأعشاب',
       'علب هدايا الحمام المغربي'
     ],
     bulkPackaging: [

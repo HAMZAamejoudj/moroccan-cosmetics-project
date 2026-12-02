@@ -49,10 +49,10 @@ const Mission = () => {
             viewport={{ once: true }}
             className="relative"
           >
-            <div className="relative aspect-[4/3] rounded-[2.5rem] overflow-hidden shadow-2xl border-8 border-white">
+            <div className="relative aspect-[4/5] rounded-[2.5rem] overflow-hidden shadow-2xl border-8 border-white">
               <Image
-                src="/images/benefits/benefits-hub-hero.webp"
-                alt="Moroccan argan oil, rose water, black soap and rhassoul clay"
+                src="/images/mission-products.webp"
+                alt="Moroccan cosmetics jars, clay masks, nila scrub and essential oil bottles"
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"
                 className="object-cover object-center"
