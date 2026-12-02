@@ -230,14 +230,15 @@ export default function ProductsCatalogClient({ locale }: ProductsCatalogClientP
                       {/* Card Image */}
                       <Link
                         href={`/products/${product.slug}`}
-                        className="relative aspect-square w-full bg-[#f8fafc] overflow-hidden block"
+                        className="relative w-full overflow-hidden block"
                       >
                         <Image
                           src={product.image}
                           alt={content.name}
-                          fill
+                          width={1200}
+                          height={1200}
                           sizes="(max-width: 640px) 100vw, 45vw"
-                          className="object-contain object-center group-hover:scale-105 transition-transform duration-500"
+                          className="block w-full h-auto group-hover:scale-105 transition-transform duration-500"
                         />
                       </Link>
 
